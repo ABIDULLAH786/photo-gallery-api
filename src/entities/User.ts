@@ -5,6 +5,9 @@ export class User {
   @PrimaryGeneratedColumn()
   id!: number;
 
+  @Column()
+  name!: string;
+
   @Column({ unique: true })
   email!: string;
 
@@ -13,4 +16,10 @@ export class User {
 
   @CreateDateColumn()
   createdAt!: Date;
+
+  @Column({ default: false })
+  isVerified!: boolean;
+
+  @Column({ default: false })
+  isAdmin!: boolean;
 }

@@ -7,7 +7,7 @@ const router = Router();
 // Secure routes
 router.get("/profile", protect, getProfile);
 router.delete("/:id", protect, deleteUser);
-router.put("/update", protect, updateUser);
+router.put("/:id", protect, updateUser);
 
 // Public routes
 router.get("/", getAllUsers);

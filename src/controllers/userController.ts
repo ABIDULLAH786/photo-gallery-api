@@ -72,7 +72,7 @@ export const getAllUsers = async (_req: Request, res: Response) => {
 export const updateUser = async (req: Request, res: Response) => {
   try {
     const userId = (req as any).userId;
-    const { email, password } = req.body;
+    const { name, email, password } = req.body;
 
     const userRepo = AppDataSource.getRepository(User);
     const user = await userRepo.findOneBy({ id: userId });
@@ -80,10 +80,13 @@ export const updateUser = async (req: Request, res: Response) => {
     if (!user) return res.status(404).json({ message: "User not found" });
 
     if (email) user.email = email;
+    if (name) user.name = name;
     if (password) user.password = await bcrypt.hash(password, 10);
 
     await userRepo.save(user);
-    res.json({ message: "User updated successfully" });
+    const { password: _, ...data } = user; //escaping the password
+
+    res.json({ message: "User updated successfully", data });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Error updating user" });

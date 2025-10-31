@@ -111,6 +111,91 @@ npm start
 
 | Method   | Endpoint            | Auth  | Description                |
 | -------- | ------------------- | ----- | -------------------------- |
+| `POST`    | `/api/auth/register`     | ❌ No  | Regiter User and return the token    |
+| `POST` | `/api/auth/login`     | ❌ No | Login user account    |
+
+#### 1️⃣ Example: `GET /api/auth/register`
+
+**Request:**
+```javascript
+POST /api/auth/register
+```
+
+**Body**
+
+```json
+{
+    "name": "Abid Ullah",
+    "email": "abid@example.com",
+    "password": "testing123"
+}
+```
+
+**Response (201):**
+
+```json
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYxOTAyMDgxLCJleHAiOjE3NjI1MDY4ODF9.Zis8V69To-1FeTxA74WTC7hXPdHHAnoDiDBJJ5ONW54",
+    "message":"User Registered Successfully"
+}
+```
+**Error (400)**
+
+1. Is user email already in the system:
+
+    ```json
+    {
+        "message": "User already exists"
+    }
+    ```
+
+
+---
+
+#### 2️⃣ Example: `GET /api/auth/login`
+
+**Request:**
+```javascript
+POST /api/auth/login
+```
+
+**Body**
+```
+{
+    "email": "abid@example.com",
+    "password": "testing123"
+}
+```
+
+**Response (200):**
+```json
+{
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzYxOTAzMjE0LCJleHAiOjE3NjI1MDgwMTR9.6Zh8eAYuwZALEU1pt8oBeGzKXnDGQtQeRFS7OLB-Y3o",
+    "user": {
+        "id": 1,
+        "name": "Abid Ullah",
+        "email": "abid@example.com",
+        "password": "$2b$10$QFCgVVJrUYa5e60A/TXa1O/Bn6GQe15nBnDNbhJTLMEZpyLI5YYAK",
+        "createdAt": "2025-10-31T09:14:41.475Z"
+    }
+}
+```
+
+**Error (400):**
+
+```json
+{
+    "message": "Invalid credentials"
+}
+```
+
+---
+
+
+### 👤 **User Routes**
+
+| Method   | Endpoint            | Auth  | Description                |
+| -------- | ------------------- | ----- | -------------------------- |
 | `GET`    | `/api/user/profile` | ✅ Yes | Get logged-in user profile |
 | `GET`    | `/api/user/:id`     | ❌ No  | Get a public user by ID    |
 | `DELETE` | `/api/user/:id`     | ✅ Yes | Delete own user account    |
@@ -121,6 +206,11 @@ npm start
 
 ```json
 Authorization: Bearer <JWT_TOKEN>
+```
+
+**Request:**
+```
+GET /api/user/profile
 ```
 
 **Response (200):**
@@ -134,23 +224,30 @@ Authorization: Bearer <JWT_TOKEN>
 }
 ```
 
+**Error (401)**
+```json
+{
+    "message": "Invalid token"
+}
+```
+
 ---
 
 #### 2️⃣ Example: `GET /api/user/:id`
 
 **Request:**
-
 ```
-GET /api/user/5
+GET /api/user/1
 ```
 
 **Response (200):**
 
 ```json
 {
-  "id": 5,
-  "name": "John Doe",
-  "email": "john@example.com"
+    "id": 1,
+    "name": "Abid Ullah",
+    "email": "abid@example.com",
+    "createdAt": "2025-10-31T09:14:41.475Z"
 }
 ```
 
@@ -158,10 +255,52 @@ GET /api/user/5
 
 ```json
 {
-  "message": "User not found"
+    "message": "User not found"
 }
 ```
 
+---
+
+
+#### 2️⃣ Example: `GET /api/user/:id`
+
+**Request:**
+```
+GET /api/user/1
+```
+
+**Response (200):**
+
+```json
+{
+    "id": 1,
+    "name": "Abid Ullah",
+    "email": "abid@example.com",
+    "createdAt": "2025-10-31T09:14:41.475Z"
+}
+```
+
+**Error (404):**
+
+```json
+{
+    "message": "User not found"
+}
+```
+
+**Error (401):**
+
+```json
+{
+    "message": "Invalid Token"
+}
+```
+
+**Error (401):**
+```json
+{
+    "message": "No token provided"
+}
 ---
 
 #### 3️⃣ Example: `DELETE /api/user/:id`
@@ -180,6 +319,12 @@ Authorization: Bearer <JWT_TOKEN>
 }
 ```
 
+**Error (404)**
+```json
+{
+    "message": "User not found"
+}
+```
 ---
 
 ### 🖼️ **Photo Routes**
